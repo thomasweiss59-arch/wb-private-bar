@@ -39,7 +39,7 @@ function render(){
  if(S.view==='history') return renderHistory();
  if(S.view==='admin') return renderAdmin();
 }
-function renderWelcome(){app.innerHTML=`<main class="hero"><section class="hero-card">${logoBlock()}<h1>Bienvenue au WB Private Bar</h1><p class="quote">${esc(S.settings?.welcome_message||'Parce que les meilleurs souvenirs commencent toujours par un verre entre amis.')}</p><div style="display:grid;gap:10px"><input id="guestName" class="field" placeholder="Votre prénom" value="${esc(S.guestName)}"><button class="btn primary" onclick="enterBar()">Entrer dans le bar</button><button class="btn ghost" onclick="goAdmin()">Accès administration</button></div></section></main>`}
+function renderWelcome(){app.innerHTML=`<main class="hero"><section class="hero-card">${logoBlock()}<h1>Bienvenue au Weiss Berne Bar</h1><p class="quote">${esc(S.settings?.welcome_message||'Parce que les meilleurs souvenirs commencent toujours par un verre entre amis cher nous.')}</p><div style="display:grid;gap:10px"><input id="guestName" class="field" placeholder="Votre prénom" value="${esc(S.guestName)}"><button class="btn primary" onclick="enterBar()">Entrer dans le bar</button><button class="btn ghost" onclick="goAdmin()">Accès administration</button></div></section></main>`}
 function enterBar(){const n=$('#guestName').value.trim();if(!n)return toast('Entre ton prénom');S.guestName=n;localStorage.setItem('wb_guest_name',n);S.view='menu';render()}
 function renderMenu(){
  const cats=S.selectedCat?S.categories.filter(c=>c.id===S.selectedCat):S.categories;
